@@ -1,3 +1,18 @@
+document.querySelectorAll(".header-list__item").forEach((item) => {
+  const menu = item.querySelector(".burger-menu");
+  if (menu) {
+    item.addEventListener("mouseenter", () => {
+      document.querySelectorAll(".burger-menu").forEach((m) => {
+        if (m !== menu) {
+          m.classList.remove("active");
+        }
+      });
+
+      menu.classList.toggle("active");
+    });
+  }
+});
+
 const showImg = document.querySelectorAll(".avatar");
 const bigImg = document.querySelectorAll(".bigImg");
 const userProf = document.querySelectorAll(".profile");
@@ -16,19 +31,17 @@ clickElements.forEach((nodeList) =>
         userProf[index].classList.add("animate");
       }
     });
-  })  
+  }),
 );
 
-const avatars = document.querySelectorAll('.avatar');
+const avatars = document.querySelectorAll(".avatar");
 
-avatars.forEach(avatar => {
-  avatar.addEventListener('click', () => {
-    avatars.forEach(a => a.classList.remove('focused'));
-    avatar.classList.add('focused');
+avatars.forEach((avatar) => {
+  avatar.addEventListener("click", () => {
+    avatars.forEach((a) => a.classList.remove("focused"));
+    avatar.classList.add("focused");
   });
 });
-
-
 
 const myVideo = document.querySelector(".myVideo");
 const toggleBtn = document.querySelector(".togglePlay");
@@ -36,17 +49,16 @@ const toggleBtn = document.querySelector(".togglePlay");
 let isPlaying = false;
 
 myVideo.onclick = () => {
-
   if (!isPlaying) {
     myVideo.play();
   } else {
     myVideo.pause();
   }
-  isPlaying = !isPlaying; 
-}
+  isPlaying = !isPlaying;
+};
 
 myVideo.onplay = () => {
-isPlaying = false;
+  isPlaying = false;
 };
 
 myVideo.onpause = () => {
